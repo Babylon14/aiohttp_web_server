@@ -6,4 +6,7 @@ readme = "README.md"
 requires-python = ">=3.13.3"
 dependencies = [
     "aiohttp[speedups]>=3.12.15",
+    "asyncpg>=0.30.0",
+    "python-dotenv>=1.1.1",
+    "sqlalchemy>=2.0.43",
 ]
