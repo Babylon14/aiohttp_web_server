@@ -1,6 +1,6 @@
 import os
 from datetime import datetime
-from sqlalchemy import Integer, String, DateTime, func
+from sqlalchemy import Integer, String, DateTime, func, UniqueConstraint
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncAttrs
 from sqlalchemy.orm import DeclarativeBase, mapped_column, MappedColumn
 
@@ -18,26 +18,30 @@ POSTGRES_PORT=os.getenv("POSTGRES_PORT", "5434")
 if not all([POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_HOST, POSTGRES_PORT]):
     raise ValueError("Не все переменные окружения были установлены!")
 
-PG_DSN = (
+ASYNC_DSN = (
     f"postgresql+asyncpg://{POSTGRES_USER}:{POSTGRES_PASSWORD}@"
     f"{POSTGRES_HOST}:{POSTGRES_PORT}/{POSTGRES_DB}"
 )
 
 # Создание сессии и подключение к движку
-engine = create_async_engine(PG_DSN)
+engine = create_async_engine(ASYNC_DSN)
 AsyncSession = async_sessionmaker(bind=engine, expire_on_commit=False)
 
 
 class Base(DeclarativeBase, AsyncAttrs):
     
     @property
-    async def id_json(self):
+    def id_json(self):
         return {"id": self.id}
 
 
 class Announcement(Base):
     '''Модель Объявления'''
     __tablename__ = "announcements"
+
+    __table_args__ = (
+        UniqueConstraint("headline", "owner", name="uniqe_headline_owner"),
+    )
 
     id: MappedColumn[int] = mapped_column(Integer, primary_key=True)
     headline: MappedColumn[str] = mapped_column(String, name="headline")
