@@ -5,6 +5,13 @@ from sqlalchemy.exc import IntegrityError
 from models import AsyncSession, Announcement
 
 
+routes = web.RouteTableDef()
+
+@routes.get("/")
+async def cmd_start(request):
+    return web.Response(text="Hello, world!") 
+
+
 @web.middleware
 async def session_middleware(request: web.Request, handler):
     async with AsyncSession() as session:
@@ -37,6 +44,7 @@ async def add_announcement(session, announcement: Announcement) -> Announcement:
     
 
 app = web.Application()
+app.add_routes(routes)
 app.middlewares.append(session_middleware)
 
 
@@ -113,5 +121,5 @@ app.add_routes([
 ]) 
 
 
-web.run_app(app, port=8080) # Запуск event loop(цикла событий)
+web.run_app(app, port=8081) # Запуск event loop(цикла событий)
 

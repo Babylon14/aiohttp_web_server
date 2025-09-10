@@ -29,10 +29,7 @@ AsyncSession = async_sessionmaker(bind=engine, expire_on_commit=False)
 
 
 class Base(DeclarativeBase, AsyncAttrs):
-    
-    @property
-    def id_json(self):
-        return {"id": self.id}
+    pass
 
 
 class Announcement(Base):
@@ -49,6 +46,10 @@ class Announcement(Base):
     created_at: MappedColumn[datetime] = mapped_column(DateTime, server_default=func.now())
     owner: MappedColumn[str] = mapped_column(String, name="owner")
 
+    @property
+    def id_json(self):
+        return {"id": self.id}
+    
     @property
     def json_format(self):
         return {

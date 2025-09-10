@@ -6,11 +6,11 @@ import aiohttp
 async def main():
     async with aiohttp.ClientSession() as session:
         response = await session.post(
-            url="http://localhost:8080/announcements/",
+            url="http://localhost:8081/announcements/",
             json={
-                "headline": "Продажа техники",
-                "description": "Продаем технику для кафе/ресторанов",
-                "owner": "ХайКолд"}
+                "headline": "Нефть!",
+                "description": "нефть",
+                "owner": "нееееефть"}
             )
         
         print(response.status)
